@@ -195,30 +195,19 @@ section a:hover { text-decoration: underline }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(16px);
-  opacity: .55;
+  object-position: center;
   z-index: -2;
 }
 .service-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent, #06162dbc 60%, #06162ded);
+  background: linear-gradient(transparent 12%, #06162de6 50%, #06162d 95%);
   z-index: -1;
 }
-.service-art {
-  display: grid;
-  flex: 1;
-  place-items: center;
-}
-.service-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(to bottom, #000 80%, transparent);
-}
 .service-content {
-  padding: 16px 24px 0;
+  margin-top: auto;
+  padding: clamp(160px, 14vw, 220px) 24px 0;
   transition: transform .5s ease-in-out;
 }
 .service-content h3 {
