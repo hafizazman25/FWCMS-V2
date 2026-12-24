@@ -194,16 +194,15 @@ section a:hover { text-decoration: underline }
 }
 .service-card img {
   position: absolute;
-  top: 16px;
-  left: 5%;
-  width: 90%;
-  height: 180px;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 224px;
   object-fit: contain;
-  object-position: center;
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  object-position: center bottom;
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
   z-index: -1;
 }
-.service-content { padding-top: 172px; transition: transform .5s ease-in-out }
+.service-content { padding-top: 208px; transition: transform .5s ease-in-out }
 .service-content h3 {
   font-size: clamp(24px,2vw,32px);
   letter-spacing: -.025em;
