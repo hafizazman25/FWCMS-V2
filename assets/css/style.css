@@ -1,6 +1,6 @@
 @font-face {
   font-family: Jakarta;
-  src: url(jakarta.ttf);
+  src: url(../fonts/jakarta.ttf);
   font-weight: 200 800;
 }
 * { box-sizing: border-box }
