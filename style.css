@@ -177,28 +177,71 @@ section a:hover { text-decoration: underline }
 }
 .cards, #faq { display: grid; gap: 22px }
 .cards { grid-template-columns: repeat(3,1fr) }
-article {
-  background: linear-gradient(145deg,#122e50,#0b203e);
-  border: 1px solid #274466;
-  border-radius: 22px;
-  padding: clamp(20px,2vw,32px);
+.service-card {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 410px;
+  padding: 24px;
+  border: 1px solid #315479;
+  border-radius: 16px;
   overflow: hidden;
-  padding-bottom: 225px;
+  background: radial-gradient(ellipse at top, #23537d, #102442 65%);
+  box-shadow: 0 12px 24px #0004;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
-h3 { font-size: clamp(20px,1.55vw,26px); letter-spacing: -.025em; margin: 0 }
-section p { font-weight: 450; line-height: 1.7; color: #496079 }
-article p { color: #c7d9eb }
-article img {
+.service-card img, .service-card::before {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
-  height: 210px;
-  object-fit: contain;
-  object-position: center bottom;
+  height: 100%;
 }
-article:nth-child(2) img { height: 230px; bottom: -12px }
+.service-card img {
+  object-fit: contain;
+  object-position: center 12%;
+  transition: transform .5s ease-in-out;
+  z-index: -2;
+}
+.service-card::before {
+  content: "";
+  background: linear-gradient(to top, #050f21 12%, #09182bee 30%, #09182b30 65%, transparent);
+  z-index: -1;
+}
+.service-content { padding-top: 172px; transition: transform .5s ease-in-out }
+.service-content h3 {
+  font-size: clamp(24px,2vw,32px);
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  margin: 0;
+}
+section p { font-weight: 450; line-height: 1.7; color: #496079 }
+.service-content p { color: #d3e2f2; margin: 10px 0 16px }
+#services .service-action {
+  align-self: flex-start;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #0b2139;
+  background: white;
+  transition: opacity .5s ease, transform .5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-content { transform: translateY(44px) }
+  .service-action { opacity: 0; transform: translateY(16px) }
+  .service-card:is(:hover, :focus-within) {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 38px #0008;
+  }
+  .service-card:is(:hover, :focus-within) img { transform: scale(1.1) }
+  .service-card:is(:hover, :focus-within) :is(.service-content, .service-action) {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .service-card, #services .service-card * { transition: none }
+}
 #faq { grid-template-columns: 2fr 3fr; background: white }
 #faq h2 { margin-bottom: 20px }
 details { border-bottom: 1px solid #d4e3ee }
@@ -219,11 +262,8 @@ details p { margin: 0 0 24px }
   header { flex-wrap: wrap; row-gap: 18px }
   .links { order: 1; width: 100%; justify-content: center; gap: 6vw }
   .cards, #faq { grid-template-columns: 1fr }
-  article { padding: 30px 24px 225px }
 }
 @media(max-width: 560px) {
-  article { padding: 24px 24px 210px }
-  article img { width: 100%; height: 195px }
   dialog { padding: 22px 16px }
   dialog a { gap: 10px; font-size: 14px }
 }

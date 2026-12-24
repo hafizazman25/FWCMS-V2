@@ -17,6 +17,8 @@ for (const button of languages) {
   }
 }
 
+languages[1].click()
+
 const waves = document.querySelector('.waves')
 for (let i = 0; i < 32; i++) {
   const line = document.createElementNS(waves.namespaceURI, 'path')
