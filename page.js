@@ -25,3 +25,14 @@ for (let i = 0; i < 32; i++) {
   line.setAttribute('d', `M0 ${30+i*7} C380 ${310-i*9} 410 370 720 270 S1160 ${360-i*11} 1440 ${12+i*7}`)
   waves.append(line)
 }
+
+const loginDropdown = document.querySelector('.nav-login')
+document.addEventListener('click', event => {
+  if (!loginDropdown.contains(event.target)) loginDropdown.open = false
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && loginDropdown.open) {
+    loginDropdown.open = false
+    loginDropdown.querySelector('summary').focus()
+  }
+})
