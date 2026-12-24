@@ -260,3 +260,63 @@ details p { margin: 0 0 24px }
   dialog { padding: 22px 16px }
   dialog a { gap: 10px; font-size: 14px }
 }
+
+#portals { background: #f3f9fd }
+.portal-employer { --portal-theme: 213 74% 25% }
+.portal-medical { --portal-theme: 162 76% 16% }
+.portal-agency { --portal-theme: 268 55% 27% }
+#portals .portal-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: hsl(var(--portal-theme));
+  color: white;
+  box-shadow: 0 8px 26px -12px hsl(var(--portal-theme) / .65);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+#portals .portal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, hsl(var(--portal-theme)) 12%, hsl(var(--portal-theme) / .94) 43%, hsl(var(--portal-theme) / .25) 85%);
+}
+#portals .portal-card:hover { text-decoration: none }
+.portal-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.portal-content { width: 100%; padding: 110px 24px 24px }
+.portal-content h3 { margin: 12px 0 4px; font-size: clamp(23px, 2vw, 30px); line-height: 1.2 }
+.portal-content p { color: #f1f6ff; margin: 0 0 18px }
+.portal-content svg { width: 23px; height: 23px }
+.portal-action {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #ffffff60;
+  border-radius: 9px;
+  background: #ffffff1a;
+  backdrop-filter: blur(8px);
+}
+#portals .portal-card:is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px -12px hsl(var(--portal-theme) / .7);
+}
+.portal-card:is(:hover, :focus-visible) img { transform: scale(1.08) }
+.portal-card:is(:hover, :focus-visible) .portal-action { background: #ffffff32 }
+@media (max-width: 900px) {
+  .links { flex-wrap: wrap; gap: 12px 4vw }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portals .portal-card, .portal-card img { transition: none; transform: none }
+}
