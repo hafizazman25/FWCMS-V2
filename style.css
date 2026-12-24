@@ -192,21 +192,15 @@ section a:hover { text-decoration: underline }
   box-shadow: 0 12px 24px #0004;
   transition: transform .3s ease, box-shadow .3s ease;
 }
-.service-card img, .service-card::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
 .service-card img {
+  position: absolute;
+  top: 16px;
+  left: 5%;
+  width: 90%;
+  height: 180px;
   object-fit: contain;
-  object-position: center 12%;
-  transition: transform .5s ease-in-out;
-  z-index: -2;
-}
-.service-card::before {
-  content: "";
-  background: linear-gradient(to top, #050f21 12%, #09182bee 30%, #09182b30 65%, transparent);
+  object-position: center;
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
   z-index: -1;
 }
 .service-content { padding-top: 172px; transition: transform .5s ease-in-out }
@@ -233,7 +227,6 @@ section p { font-weight: 450; line-height: 1.7; color: #496079 }
     transform: translateY(-8px);
     box-shadow: 0 20px 38px #0008;
   }
-  .service-card:is(:hover, :focus-within) img { transform: scale(1.1) }
   .service-card:is(:hover, :focus-within) :is(.service-content, .service-action) {
     opacity: 1;
     transform: none;
