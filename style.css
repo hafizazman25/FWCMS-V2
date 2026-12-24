@@ -134,3 +134,97 @@ dialog a::after { content: '↗' }
   .art { margin-top: 9vh }
   .art img { width: 108%; margin-left: -4% }
 }
+
+body { background: white }
+main { background: linear-gradient(white, #f6fbff 33%, #d6efff 80%, #f2fbff) top / 100% calc(480px + 40vw) no-repeat }
+.links { gap: 32px }
+dialog a {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 14px;
+}
+dialog a svg {
+  color: #00658b;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+dialog a::after { margin-left: auto }
+dialog a:hover { background: #dcf1ff }
+section {
+  text-align: left;
+  padding: clamp(48px,6vw,96px) max(6%, (100% - 1260px)/2);
+}
+section h2 {
+  font-size: clamp(28px,3.1vw,48px);
+  letter-spacing: -.04em;
+  line-height: 1.16;
+  margin: 0;
+}
+section a { color: #00658b; font-weight: 700 }
+section a::after { content: ' ↗' }
+section a:hover { text-decoration: underline }
+#services { background: #071932; color: white }
+#services a { color: #85e4ff }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.cards, #faq { display: grid; gap: 22px }
+.cards { grid-template-columns: repeat(3,1fr) }
+article {
+  background: linear-gradient(145deg,#122e50,#0b203e);
+  border: 1px solid #274466;
+  border-radius: 22px;
+  padding: clamp(20px,2vw,32px);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 225px;
+}
+h3 { font-size: clamp(20px,1.55vw,26px); letter-spacing: -.025em; margin: 0 }
+section p { font-weight: 450; line-height: 1.7; color: #496079 }
+article p { color: #c7d9eb }
+article img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+article:nth-child(2) img { height: 230px; bottom: -12px }
+#faq { grid-template-columns: 2fr 3fr; background: white }
+#faq h2 { margin-bottom: 20px }
+details { border-bottom: 1px solid #d4e3ee }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  font-size: 17px;
+  padding: 20px 0;
+}
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; color: #00658b; font-size: 24px }
+details[open] summary::after { content: '−' }
+details p { margin: 0 0 24px }
+@media(max-width: 900px) {
+  header { flex-wrap: wrap; row-gap: 18px }
+  .links { order: 1; width: 100%; justify-content: center; gap: 6vw }
+  .cards, #faq { grid-template-columns: 1fr }
+  article { padding: 30px 45% 30px 24px; min-height: 220px }
+  article img { width: 43% }
+}
+@media(max-width: 560px) {
+  article { padding: 24px 24px 210px }
+  article img { width: 100%; height: 195px }
+  dialog { padding: 22px 16px }
+  dialog a { gap: 10px; font-size: 14px }
+}
