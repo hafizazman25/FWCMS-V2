@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FWCMS Malaysia</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header>
+    <img src="logo.svg" width="170" alt="FWCMS">
+    <nav>
+      <a href="https://help.fwcms.com.my/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-5a9 9 0 0 1 18 0v6q0 4-5 4h-3"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></svg>
+        <span data-en="Help">Bantuan</span>
+      </a>
+      <div class="languages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <button lang="ms" aria-pressed="true">BM</button>
+        <button lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1><span data-en="Foreign Workers Centralized">Sistem Pengurusan Berpusat</span><br>
+      <strong data-en="Management System">Pekerja Asing</strong>
+    </h1>
+    <button id="login" aria-haspopup="dialog">
+      <span data-en="Login">Log Masuk</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </button>
+    <div class="art" aria-hidden="true">
+      <svg class="waves" viewBox="0 0 1440 500" preserveAspectRatio="none"></svg>
+      <img src="dashboard.png" alt="">
+    </div>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button class="close" aria-label="Tutup">×</button></form>
+    <h2 id="title" data-en="Select your login category">Pilih kategori log masuk</h2>
+    <a href="https://fwcms.com.my/emp/" data-en="Employer">Majikan</a>
+    <a href="https://fwcms.com.my/tc?type=mlogin" data-en="Medical Centre">Pusat Perubatan</a>
+    <a href="https://fwcms.com.my/emp/a" data-en="Private Employment Agency">Agensi Pekerjaan Swasta</a>
+  </dialog>
+</body>
+</html>
